@@ -1,0 +1,51 @@
+============================================================
+Parcels loaded : 12
+Graph          : 9 nodes, 15 edges
+Van capacity   : 20 kg
+============================================================
+
+[1] Parcels sorted by deadline (then priority)
+    P5   -> GolfCourse w=4   value=70  deadline=2h
+    P2   -> CyberHub   w=3   value=40  deadline=2h
+    P1   -> Sector14   w=5   value=60  deadline=3h
+    P9   -> CyberHub   w=4   value=45  deadline=3h
+    P3   -> MGRoad     w=8   value=90  deadline=4h
+    P12  -> Sohna      w=3   value=35  deadline=4h
+    P7   -> Udyog      w=2   value=30  deadline=5h
+    P11  -> GolfCourse w=6   value=65  deadline=6h
+    P4   -> Sohna      w=6   value=50  deadline=6h
+    P6   -> Manesar    w=9   value=80  deadline=8h
+    P8   -> Kherki     w=7   value=55  deadline=10h
+    P10  -> Sector14   w=2   value=20  deadline=12h
+
+[2] Knapsack - parcels loaded for this trip
+    P5   -> GolfCourse w=4   value=70  deadline=2h
+    P2   -> CyberHub   w=3   value=40  deadline=2h
+    P3   -> MGRoad     w=8   value=90  deadline=4h
+    P12  -> Sohna      w=3   value=35  deadline=4h
+    P7   -> Udyog      w=2   value=30  deadline=5h
+    parcels loaded : 5
+    total weight   : 20 / 20 kg
+    total priority : 265
+    left behind    : 7 parcels
+
+    DP table (top-left part):
+          0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+  none    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    P5    0   0   0   0  70  70  70  70  70  70  70  70  70  70  70  70
+    P2    0   0   0  40  70  70  70 110 110 110 110 110 110 110 110 110
+    P1    0   0   0  40  70  70  70 110 110 130 130 130 170 170 170 170
+    P9    0   0   0  40  70  70  70 110 115 130 130 155 170 175 175 175
+    P3    0   0   0  40  70  70  70 110 115 130 130 155 170 175 175 200
+   P12    0   0   0  40  70  70  75 110 115 130 145 155 170 175 190 205
+    P7    0   0  30  40  70  70 100 110 115 140 145 160 175 185 200 205
+
+[3] Delivery route (Dijkstra + nearest neighbour)
+    stop order : Depot -> CyberHub -> MGRoad -> GolfCourse -> Sohna -> Udyog -> Depot
+    full path  : Depot -> CyberHub -> MGRoad -> GolfCourse -> Sohna -> Udyog -> Sohna -> Sector14 -> Depot
+    total distance : 45.0 km
+
+[4] Time taken by each step
+    sorting    0.020 ms
+    knapsack   0.031 ms
+    routing    0.069 ms

@@ -1,0 +1,16 @@
+from,to,distance_km
+Depot,Sector14,4
+Depot,CyberHub,6
+Depot,MGRoad,9
+Sector14,CyberHub,3
+Sector14,Sohna,10
+CyberHub,MGRoad,5
+CyberHub,GolfCourse,7
+MGRoad,GolfCourse,4
+MGRoad,Manesar,12
+GolfCourse,Sohna,6
+GolfCourse,Udyog,8
+Sohna,Udyog,5
+Manesar,Udyog,7
+Manesar,Kherki,6
+Udyog,Kherki,9

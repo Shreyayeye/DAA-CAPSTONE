@@ -1,0 +1,28 @@
+============================================================
+Parcels loaded : 500
+Graph          : 200 nodes, 599 edges
+Van capacity   : 100 kg
+============================================================
+
+[1] Parcels sorted by deadline (then priority)
+    (too many to print, first 5 shown)
+    P125 -> N98        w=15  value=91  deadline=1h
+    P299 -> N88        w=7   value=91  deadline=1h
+    P479 -> N185       w=9   value=77  deadline=1h
+    P214 -> N36        w=6   value=72  deadline=1h
+    P145 -> N73        w=9   value=69  deadline=1h
+
+[2] Knapsack - parcels loaded for this trip
+    parcels loaded : 56
+    total weight   : 100 / 100 kg
+    total priority : 3979
+    left behind    : 444 parcels
+
+[3] Delivery route (Dijkstra + nearest neighbour)
+    stop order : Depot -> N40 -> N14 -> N90 -> N199 -> N64 -> N29 -> N166 -> N26 -> N32 -> N142 -> N19 -> N33 -> N65 -> N39 -> N6 -> N158 -> N198 -> N157 -> N144 -> N57 -> N93 -> N146 -> N94 -> N70 -> N10 -> N178 -> N138 -> N147 -> N183 -> N112 -> N169 -> N46 -> N113 -> N121 -> N101 -> N11 -> N58 -> N59 -> N193 -> N31 -> N8 -> N98 -> N131 -> N168 -> N28 -> N1 -> N111 -> N89 -> Depot
+    total distance : 690.0 km
+
+[4] Time taken by each step
+    sorting    0.889 ms
+    knapsack   5.370 ms
+    routing    11.548 ms

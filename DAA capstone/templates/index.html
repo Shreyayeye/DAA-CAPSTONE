@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="intro">Choose which parcels go on the van and in what order to deliver them.
+Uses merge sort, 0/1 knapsack, Dijkstra and nearest-neighbour TSP.</p>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form action="{{ url_for('plan') }}" method="post" enctype="multipart/form-data">
+  <fieldset>
+    <legend>Dataset</legend>
+    <label><input type="radio" name="source" value="small" checked> Small sample (12 parcels, 9 locations)</label>
+    <label><input type="radio" name="source" value="large"> Large sample (500 parcels, 200 nodes)</label>
+    <label><input type="radio" name="source" value="upload"> Upload my own CSV files</label>
+
+    <div id="upload-box">
+      <label>Parcels CSV <small>(id,dest,weight,value,deadline)</small>
+        <input type="file" name="parcels_file" accept=".csv"></label>
+      <label>Graph CSV <small>(from,to,distance_km)</small>
+        <input type="file" name="graph_file" accept=".csv"></label>
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <label>Van capacity (kg)
+      <input type="number" name="capacity" min="0" placeholder="default for sample"></label>
+    <label>Depot name
+      <input type="text" name="depot" value="Depot"></label>
+  </div>
+
+  <button type="submit">Plan trip</button>
+</form>
+
+<script>
+  // only show the upload boxes when "upload" is selected
+  var radios = document.getElementsByName("source");
+  var box = document.getElementById("upload-box");
+  function toggle() {
+    box.style.display = document.querySelector('input[name="source"]:checked').value === "upload" ? "block" : "none";
+  }
+  for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", toggle);
+  toggle();
+</script>
+{% endblock %}

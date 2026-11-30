@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Trip plan</h2>
+
+<div class="cards">
+  <div class="card"><span>{{ n_parcels }}</span>parcels</div>
+  <div class="card"><span>{{ n_nodes }}</span>locations</div>
+  <div class="card"><span>{{ res.chosen|length }}</span>loaded</div>
+  <div class="card"><span>{{ load }} / {{ capacity }}</span>kg used</div>
+  <div class="card"><span>{{ res.best_value }}</span>total priority</div>
+  <div class="card"><span>{{ "%.1f"|format(res.distance) }}</span>km route</div>
+</div>
+
+<h3>1. Parcels sorted (deadline, then priority)</h3>
+{% macro parcel_table(items) %}
+<table>
+  <tr><th>ID</th><th>Destination</th><th>Weight (kg)</th><th>Priority</th><th>Deadline (h)</th></tr>
+  {% for p in items %}
+  <tr class="{{ 'picked' if p in res.chosen else '' }}">
+    <td>P{{ p.pid }}</td><td>{{ p.dest }}</td><td>{{ p.weight }}</td><td>{{ p.value }}</td><td>{{ p.deadline }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endmacro %}
+
+{% if show_all %}
+  <p class="note">Highlighted rows are the parcels the knapsack put in the van.</p>
+  {{ parcel_table(res.sorted) }}
+{% else %}
+  <p class="note">Too many parcels to list - first 10 shown.</p>
+  {{ parcel_table(res.sorted[:10]) }}
+{% endif %}
+
+<h3>2. Parcels loaded (knapsack)</h3>
+{{ parcel_table(res.chosen) }}
+<p class="note">{{ res.left_behind|length }} parcels left for the next trip.</p>
+
+<h3>3. Delivery route</h3>
+<p class="route">
+  {% for stop in res.order %}<span class="stop {{ 'depot' if loop.first or loop.last else '' }}">{{ stop }}</span>{% if not loop.last %} &rarr; {% endif %}{% endfor %}
+</p>
+<p>Total distance: <b>{{ "%.1f"|format(res.distance) }} km</b></p>
+{% if show_all %}
+<p class="note">Actual roads taken: {{ res.full_path|join(' → ') }}</p>
+{% endif %}
+
+{% if drawing %}
+<svg viewBox="0 0 600 520" class="map">
+  {% for e in drawing.edges %}
+    <line x1="{{ e.a[0] }}" y1="{{ e.a[1] }}" x2="{{ e.b[0] }}" y2="{{ e.b[1] }}"
+          class="{{ 'edge route' if e.on_route else 'edge' }}"/>
+    <text x="{{ e.mid[0] }}" y="{{ e.mid[1] }}" class="w">{{ e.w|int }}</text>
+  {% endfor %}
+  {% for n in drawing.nodes %}
+    <circle cx="{{ n.x }}" cy="{{ n.y }}" r="9"
+            class="{{ 'node depot' if n.is_depot else ('node stop' if n.is_stop else 'node') }}"/>
+    <text x="{{ n.x }}" y="{{ n.y - 14 }}" class="label">{{ n.name }}</text>
+  {% endfor %}
+</svg>
+<p class="note">Red node = depot, green = delivery stops, orange lines = route taken, numbers = km.</p>
+{% else %}
+<p class="note">Graph is too large to draw ({{ n_nodes }} nodes, {{ n_edges }} edges).</p>
+{% endif %}
+
+<h3>4. Time taken by each step</h3>
+<table class="small">
+  <tr><th>Step</th><th>Time (ms)</th></tr>
+  {% for step, ms in timings.items() %}<tr><td>{{ step }}</td><td>{{ ms }}</td></tr>{% endfor %}
+</table>
+
+<p><a class="btn" href="{{ url_for('index') }}">&larr; Plan another trip</a></p>
+{% endblock %}
